@@ -1,6 +1,6 @@
-# Large-Scale Research Data Pipeline Playbook
+# Large-Scale Research Data Playbook
 
-Reusable prompts and design rules for building disciplined, AI-agent-assisted data pipelines for economic, statistical, econometric, and financial research.
+Reusable design rules for building disciplined, AI-agent-assisted data pipelines for empirical research on econ/financial datasets.
 
 ## What this is
 
@@ -25,7 +25,7 @@ Not a library and not something you install. There's no code to run here — it'
 
 ## Why
 
-Inspired by PaulGP's [*Large datasets and structured databases*](https://paulgp.substack.com/p/large-datasets-and-structured-databases). Built from lessons learned running real large-data empirical projects — raw-first downloads that ate a day before any validation happened, denominators left vague until a rate turned out to mean something different than assumed, and identifiers that quietly changed across source eras.
+Inspired by PaulGP's [*Large datasets and structured databases*](https://paulgp.substack.com/p/large-datasets-and-structured-databases). Built from my lessons learnt running real large-data empirical projects.
 
 ## License
 
