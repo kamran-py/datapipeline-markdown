@@ -1,8 +1,6 @@
 # Large-Scale Research Data Pipeline Playbook
 
-*A reusable guide for building disciplined, AI-agent-assisted data pipelines for economic, statistical, econometric, and financial research.*
-
-**Changes from v1:** consolidated repeated rules into one Standing Rules block, converted descriptive lists from code fences to real Markdown, added a worked example, generalized from Codex-specific to any AI coding agent, and merged overlapping sections. Substance is unchanged — this version is roughly a third the length.
+*A reusable guide for building disciplined, AI-agent-assisted data pipelines for economic, econometric, and financial research.*
 
 ## Purpose
 
@@ -18,11 +16,7 @@ source access decision → ingestion plan → durable columnar storage (Parquet)
 → analysis-ready tables → documented exports → submission package
 ```
 
-The core principle:
-
-> Use AI to lower the fixed cost of proper data engineering — not to justify sloppy research workflows.
-
-Inspired in part by PaulGP's blog post, [*Large datasets and structured databases*](https://paulgp.substack.com/p/large-datasets-and-structured-databases).
+Inspired by PaulGP's post, [*Large datasets and structured databases*](https://paulgp.substack.com/p/large-datasets-and-structured-databases).
 
 ## Table of Contents
 
@@ -53,13 +47,13 @@ Use this playbook when a project has one or more of:
 - Market, loan, firm, bank, household, trade, or transaction-level data
 - Planned econometric or financial analysis, or outputs other researchers will inspect
 
-Good fits: loan/application-level public data, bank regulatory data, firm-year or security-day panels, transaction-level market data, government administrative microdata, scraped/API-sourced economic datasets.
+Good fits: SEC EDGAR data, WRDS data, bank regulatory data, firm-year or security-day panels, transaction-level market data, loan/application-level public data, government administrative microdata, scraped/API-sourced economic datasets.
 
 **Skip this** if the project is a small one-off table that fits comfortably in memory and won't need to be reproduced.
 
 ---
 
-## 2. Core Principles
+## 2. Core Principles (h/t paulgp.substack.com/p/large-datasets-and-structured-databases)
 
 **A. Proper data engineering is now cheap enough to be the default.** The old shortcut — raw CSVs into Stata/R/pandas, tolerate slow and fragile workflows — isn't worth it anymore when an agent can scaffold a documented DuckDB/Parquet pipeline just as fast. The cost of doing it right has fallen, so the bar should rise.
 
@@ -78,7 +72,7 @@ Good fits: loan/application-level public data, bank regulatory data, firm-year o
 A short illustration of how the principles above cash out in practice, using a stylized loan-level dataset.
 
 - **Research objective:** county-year lending volume and denial rates by lender type.
-- **Source unit vs. analysis grain:** the source is one *application record*; the analysis grain is *lender-county-year*. Don't conflate the two when writing aggregation code.
+- **Source unit vs. analysis unit:** the source is one *application record*; the analysis unit is *lender-county-year*. Don't conflate the two when writing aggregation code.
 - **Identifiers:** `lender_id` is stable after 2018 but uses a legacy numbering scheme before that — flag this as a schema break requiring a crosswalk, not a silent join.
 - **Denominator:** "denial rate" = `denied_records / (denied_records + originated_records)`, excluding withdrawn and incomplete applications. Name it `decisioned_records`, not `total_records`, and document the exclusion explicitly.
 - **Ingestion:** pull one year at a time via DuckDB's native CSV reader, convert to Parquet immediately, validate row count against the source file's published total before moving to the next year.
@@ -110,8 +104,7 @@ These apply to *every* prompt below unless a section says otherwise. Later promp
 Use this to start a new project.
 
 ```
-We are building a research-grade large-data pipeline for economic, statistical,
-econometric, or financial analysis. This is not a quick demo or notebook-only project.
+We are building a research-grade large-data pipeline for [ECONOMIC/ECONOMETRIC/FINANCIAL] analysis. This is not a quick demo or notebook-only project.
 
 Apply the Standing Rules from the playbook.
 
@@ -143,7 +136,7 @@ Pause points the agent must respect before proceeding:
 | Gate | Must be resolved before... |
 |---|---|
 | **Access** | ...any download or API pull: source, access rules, storage estimate, exact command, provenance fields |
-| **Pilot** | ...full ingestion: 2–3 representative source units validated |
+| **Pilot** | ...full ingestion: Sample representative source units validated |
 | **Rebuild** | ...modifying generated data: reason, inputs affected, outputs replaced, QA checks stated |
 | **Export** | ...creating researcher-facing outputs: grain, denominators, row counts, sample design, manifest checked |
 | **Public-review** | ...commit or push: docs, tests, secrets scan, large-file scan, license/privacy review, staged file list |
